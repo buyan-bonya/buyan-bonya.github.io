@@ -1,3 +1,10 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:title" content="Буян и Боня на монгольском языке">
+<meta property="og:image" content="https://dsartysh91-boop.github.io/buyan-bonya/hero.jpg">
 <title>Буян и Боня</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -7,6 +14,10 @@
 :root{--bg:#0b2556;--bg2:#123a80;--card:#163f86;--gold:#f6c448;--ink:#ffffff;--soft:#c9d6f0;--line:rgba(246,196,72,.45);
 --f:"Rubik","Segoe UI",Arial,sans-serif;color-scheme:dark}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0}
+img{max-width:100%}
 body{background:linear-gradient(180deg,var(--bg2) 0,var(--bg) 520px,#081b40 100%);color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.5}
 .wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center;padding-block:28px 8px}
@@ -50,6 +61,8 @@ footer{color:var(--soft);font-size:14px;padding-block:36px 40px;text-align:cente
 .play{width:40px;height:40px;margin:-20px 0 0 -20px}.play::after{left:14px;top:10px;border-left-width:13px;border-top-width:8px;border-bottom-width:8px}}
 @media (prefers-reduced-motion:reduce){.ep{transition:none}.ep:hover{transform:none}}
 </style>
+</head>
+<body>
 <div class="wrap">
 <header class="hero">
 <div class="art"><img class="bg" src="hero.jpg" alt="Буян и Боня у здания МВД"><img class="logo" src="logo.png" alt="Буян и Боня. Служим России. Служим Туве."></div>
@@ -119,3 +132,6 @@ var x0=null;lb.addEventListener('touchstart',function(e){x0=e.touches[0].clientX
 lb.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(dx<0?1:-1);x0=null;});
 })();
 </script>
+
+</body>
+</html>
