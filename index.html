@@ -1,0 +1,121 @@
+<title>Буян и Боня</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<style>
+/* Ночной Кызыл: синий фон КзПКУ и золото логотипа; серии - карточки-кадры с длительностью */
+:root{--bg:#0b2556;--bg2:#123a80;--card:#163f86;--gold:#f6c448;--ink:#ffffff;--soft:#c9d6f0;--line:rgba(246,196,72,.45);
+--f:"Rubik","Segoe UI",Arial,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:linear-gradient(180deg,var(--bg2) 0,var(--bg) 520px,#081b40 100%);color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center;padding-block:28px 8px}
+.art{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:2/3;max-height:640px;max-width:100%;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.art img.bg{width:100%;height:100%;object-fit:cover;display:block}
+.art img.logo{position:absolute;left:50%;top:5%;transform:translateX(-50%);width:78%;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
+.intro h1{font-size:clamp(26px,4.2vw,40px);line-height:1.12;margin:0 0 14px;font-weight:800;color:var(--gold);text-wrap:balance}
+.intro p{color:var(--soft);margin:0 0 12px;max-width:60ch}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.badge{border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:500}
+.go{display:inline-flex;align-items:center;background:var(--gold);color:#10224a;font-weight:700;text-decoration:none;border-radius:12px;padding:13px 22px;font-size:17px}
+.go:focus-visible,.ep:focus-visible,.ph:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+section{padding-block:28px 6px}
+h2{font-size:24px;margin:0 0 4px;font-weight:700;color:var(--gold);text-wrap:balance}
+.sub{color:var(--soft);font-size:14px;margin:0 0 16px;max-width:65ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.ep{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .15s,border-color .15s}
+.ep:hover{transform:translateY(-3px);border-color:var(--gold)}
+.th{position:relative;display:block;aspect-ratio:16/9;max-width:100%}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.play{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(11,37,86,.72);border:2px solid var(--gold)}
+.play::after{content:"";position:absolute;left:19px;top:14px;border-left:16px solid var(--gold);border-top:10px solid transparent;border-bottom:10px solid transparent}
+.dur{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.7);border-radius:6px;padding:1px 7px;font-size:13px;font-variant-numeric:tabular-nums}
+.cap{display:flex;flex-direction:column;padding:10px 13px 12px;min-width:0}
+.no{font-size:13px;color:var(--gold);font-weight:500;letter-spacing:.02em}
+.nm{font-weight:700;font-size:16px;line-height:1.3}
+.meet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:start}
+.photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ph{padding:0;border:0;background:none;border-radius:8px;overflow:hidden;cursor:pointer;aspect-ratio:3/2;max-width:100%}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+footer{color:var(--soft);font-size:14px;padding-block:36px 40px;text-align:center}
+#lb{position:fixed;inset:0;background:rgba(3,10,26,.96);z-index:20;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+#lb .bar{display:flex;align-items:center;gap:10px;padding:10px 16px}
+#lb .cnt{flex:1;color:var(--soft);font-variant-numeric:tabular-nums}
+#lb button{font:inherit;font-weight:600;color:var(--ink);background:var(--bg2);border:1.5px solid var(--gold);border-radius:10px;padding:8px 14px;cursor:pointer}
+#lb .st{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding:0 12px 16px}
+#lb img{max-width:100%;max-height:100%;border-radius:8px}
+@media (max-width:760px){.hero{grid-template-columns:1fr;gap:20px;padding-top:16px}.art{max-height:none;aspect-ratio:4/5}
+.meet{grid-template-columns:1fr}.photos{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.nm{font-size:14px}
+.play{width:40px;height:40px;margin:-20px 0 0 -20px}.play::after{left:14px;top:10px;border-left-width:13px;border-top-width:8px;border-bottom-width:8px}}
+@media (prefers-reduced-motion:reduce){.ep{transition:none}.ep:hover{transform:none}}
+</style>
+<div class="wrap">
+<header class="hero">
+<div class="art"><img class="bg" src="hero.jpg" alt="Буян и Боня у здания МВД"><img class="logo" src="logo.png" alt="Буян и Боня. Служим России. Служим Туве."></div>
+<div class="intro">
+<h1>Мультсериал на монгольском языке</h1>
+<p>Мультсериал МВД по Республике Тыва «Буян и Боня» учит детей безопасности. Лейтенант полиции снежный барс Буян помогает тарбагану Боне выбраться из непростых ситуаций: на велодорожке и на тонком льду, с чужой банковской картой и телефонными мошенниками.</p>
+<p>На монгольский язык мультсериал перевели и озвучили в Кызылском президентском кадетском училище под руководством начальника училища Уран-Кыс Сергеевны Ондар. Роли исполнили кадеты из Монголии и педагоги училища.</p>
+<div class="badges"><span class="badge">7 серий</span><span class="badge">Монгол хэлээр</span><span class="badge">МВД по Республике Тыва</span><span class="badge">КзПКУ</span></div>
+<a class="go" href="#mn">Смотреть серии</a>
+</div></header>
+<section id="mn"><h2>Монгольская озвучка</h2><p class="sub">Нажмите на серию, она откроется в ВК Видео.</p>
+<div class="grid">
+<a class="ep" href="https://vkvideo.ru/video-243818129_456239019?list=ln-7K7zT8W0yZeHYl6gQ1" target="_blank" rel="noopener"><span class="th"><img src="t00.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">1:55</span></span><span class="cap"><span class="no">1 серия</span><span class="nm">Мотоцикл на велодорожке</span></span></a>
+<a class="ep" href="https://vkvideo.ru/video-243818129_456239021?list=ln-9Y777gSQ8sW9StwlSJ" target="_blank" rel="noopener"><span class="th"><img src="t01.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">2:11</span></span><span class="cap"><span class="no">2 серия</span><span class="nm">Чужая банковская карта</span></span></a>
+<a class="ep" href="https://vkvideo.ru/video-243818129_456239020?list=ln-Z6goZBXxzQeFwQSVWX" target="_blank" rel="noopener"><span class="th"><img src="t02.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">2:13</span></span><span class="cap"><span class="no">3 серия</span><span class="nm">Береги общее имущество</span></span></a>
+<a class="ep" href="https://vkvideo.ru/video-243818129_456239018?list=ln-znGFHeRZJoks9vNSzV" target="_blank" rel="noopener"><span class="th"><img src="t03.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">4:16</span></span><span class="cap"><span class="no">4 серия</span><span class="nm">Командировка Тигрова</span></span></a>
+<a class="ep" href="https://vkvideo.ru/video-243818129_456239023?list=ln-CqRz3ZSNXu1zzjNS8e" target="_blank" rel="noopener"><span class="th"><img src="t04.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">4:10</span></span><span class="cap"><span class="no">5 серия</span><span class="nm">Прогул</span></span></a>
+<a class="ep" href="https://vkvideo.ru/video-243818129_456239022?list=ln-TmvLnF2tykW73jaSum" target="_blank" rel="noopener"><span class="th"><img src="t05.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">2:33</span></span><span class="cap"><span class="no">6 серия</span><span class="nm">Тонкий лед</span></span></a>
+<a class="ep" href="https://vkvideo.ru/video-243818129_456239017?list=ln-QKT90tT9qzSSLwRjhM" target="_blank" rel="noopener"><span class="th"><img src="t06.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">2:39</span></span><span class="cap"><span class="no">7 серия</span><span class="nm">Не продавай свою карту</span></span></a>
+</div></section>
+<section id="ru"><h2>Оригинал на русском языке</h2><p class="sub">Те же 7 серий в оригинальной озвучке МВД по Республике Тыва.</p>
+<div class="grid">
+<a class="ep" href="https://vkvideo.ru/video-243818129_456239029?list=ln-WC6mZCcfiLQyPb7Hk0" target="_blank" rel="noopener"><span class="th"><img src="t07.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">1:48</span></span><span class="cap"><span class="no">1 серия</span><span class="nm">Мотоцикл на велодорожке</span></span></a>
+<a class="ep" href="https://vkvideo.ru/video-243818129_456239024?list=ln-kqwCgdhUUxrtTW7Gdv" target="_blank" rel="noopener"><span class="th"><img src="t08.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">2:09</span></span><span class="cap"><span class="no">2 серия</span><span class="nm">Чужая банковская карта</span></span></a>
+<a class="ep" href="https://vkvideo.ru/video-243818129_456239028?list=ln-NytQkPIst1enDg5odw" target="_blank" rel="noopener"><span class="th"><img src="t09.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">2:04</span></span><span class="cap"><span class="no">3 серия</span><span class="nm">Береги общее имущество</span></span></a>
+<a class="ep" href="https://vkvideo.ru/video-243818129_456239030?list=ln-NBx6sl6ZYaABQZKwJZ" target="_blank" rel="noopener"><span class="th"><img src="t10.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">4:06</span></span><span class="cap"><span class="no">4 серия</span><span class="nm">Командировка Тигрова</span></span></a>
+<a class="ep" href="https://vkvideo.ru/video-243818129_456239025?list=ln-A12iYjSHlWc8G57MdZ" target="_blank" rel="noopener"><span class="th"><img src="t11.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">4:00</span></span><span class="cap"><span class="no">5 серия</span><span class="nm">Прогул</span></span></a>
+<a class="ep" href="https://vkvideo.ru/video-243818129_456239027?list=ln-LxX2RQlmNAD69qjR0M" target="_blank" rel="noopener"><span class="th"><img src="t12.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">2:31</span></span><span class="cap"><span class="no">6 серия</span><span class="nm">Тонкий лед</span></span></a>
+<a class="ep" href="https://vkvideo.ru/video-243818129_456239026?list=ln-mcEVAWl8PzKrbvU0CZ" target="_blank" rel="noopener"><span class="th"><img src="t13.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">2:32</span></span><span class="cap"><span class="no">7 серия</span><span class="nm">Не продавай свою карту</span></span></a>
+</div></section>
+<section id="meet"><h2>Встреча с министром</h2><p class="sub">Министр внутренних дел по Республике Тыва Ю.В. Завьялов встретился с кадетами, озвучившими мультсериал, 2 ноября 2026 года.</p>
+<div class="meet">
+<a class="ep" href="https://vkvideo.ru/video-243818129_456239031?list=ln-AYFMvdxJojjRznS5uo" target="_blank" rel="noopener"><span class="th"><img src="t14.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">4:46</span></span><span class="cap"><span class="no">Видео</span><span class="nm">Бэкстейдж встречи</span></span></a>
+<div class="photos"><button class="ph" type="button" data-i="1" aria-label="Фото 1 из 20"><img src="s01.jpg" alt="" loading="lazy"></button>
+<button class="ph" type="button" data-i="2" aria-label="Фото 2 из 20"><img src="s02.jpg" alt="" loading="lazy"></button>
+<button class="ph" type="button" data-i="3" aria-label="Фото 3 из 20"><img src="s03.jpg" alt="" loading="lazy"></button>
+<button class="ph" type="button" data-i="4" aria-label="Фото 4 из 20"><img src="s04.jpg" alt="" loading="lazy"></button>
+<button class="ph" type="button" data-i="5" aria-label="Фото 5 из 20"><img src="s05.jpg" alt="" loading="lazy"></button>
+<button class="ph" type="button" data-i="6" aria-label="Фото 6 из 20"><img src="s06.jpg" alt="" loading="lazy"></button>
+<button class="ph" type="button" data-i="7" aria-label="Фото 7 из 20"><img src="s07.jpg" alt="" loading="lazy"></button>
+<button class="ph" type="button" data-i="8" aria-label="Фото 8 из 20"><img src="s08.jpg" alt="" loading="lazy"></button>
+<button class="ph" type="button" data-i="9" aria-label="Фото 9 из 20"><img src="s09.jpg" alt="" loading="lazy"></button>
+<button class="ph" type="button" data-i="10" aria-label="Фото 10 из 20"><img src="s10.jpg" alt="" loading="lazy"></button>
+<button class="ph" type="button" data-i="11" aria-label="Фото 11 из 20"><img src="s11.jpg" alt="" loading="lazy"></button>
+<button class="ph" type="button" data-i="12" aria-label="Фото 12 из 20"><img src="s12.jpg" alt="" loading="lazy"></button>
+<button class="ph" type="button" data-i="13" aria-label="Фото 13 из 20"><img src="s13.jpg" alt="" loading="lazy"></button>
+<button class="ph" type="button" data-i="14" aria-label="Фото 14 из 20"><img src="s14.jpg" alt="" loading="lazy"></button>
+<button class="ph" type="button" data-i="15" aria-label="Фото 15 из 20"><img src="s15.jpg" alt="" loading="lazy"></button>
+<button class="ph" type="button" data-i="16" aria-label="Фото 16 из 20"><img src="s16.jpg" alt="" loading="lazy"></button>
+<button class="ph" type="button" data-i="17" aria-label="Фото 17 из 20"><img src="s17.jpg" alt="" loading="lazy"></button>
+<button class="ph" type="button" data-i="18" aria-label="Фото 18 из 20"><img src="s18.jpg" alt="" loading="lazy"></button>
+<button class="ph" type="button" data-i="19" aria-label="Фото 19 из 20"><img src="s19.jpg" alt="" loading="lazy"></button>
+<button class="ph" type="button" data-i="20" aria-label="Фото 20 из 20"><img src="s20.jpg" alt="" loading="lazy"></button></div>
+</div></section>
+<footer>Кызылское президентское кадетское училище и МВД по Республике Тыва, 2026<br>Монгольская версия: руководитель Чечена Монгуш, перевод Александра Кашпык-оол, монтаж Артыш Даава-Самбуу, звук Чингис Оюн</footer>
+</div>
+<div id="lb" hidden role="dialog" aria-label="Фото со встречи"><div class="bar"><button type="button" id="lbx">&#10005; Закрыть</button><span class="cnt" id="lbc"></span><button type="button" id="lbp" aria-label="Предыдущее фото">&#8249;</button><button type="button" id="lbn" aria-label="Следующее фото">&#8250;</button></div><div class="st"><img id="lbi" alt=""></div></div>
+<script>
+(function(){var lb=document.getElementById('lb'),im=document.getElementById('lbi'),c=document.getElementById('lbc'),i=1,N=20;
+function show(){im.src='p'+(i<10?'0':'')+i+'.jpg';c.textContent='Фото '+i+' из '+N;}
+function go(d){i=(i-1+d+N)%N+1;show();}
+document.querySelectorAll('.ph').forEach(function(b){b.addEventListener('click',function(){i=+b.dataset.i;show();lb.hidden=false;});});
+document.getElementById('lbx').onclick=function(){lb.hidden=true;};
+document.getElementById('lbp').onclick=function(){go(-1)};document.getElementById('lbn').onclick=function(){go(1)};
+document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')lb.hidden=true;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);});
+var x0=null;lb.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(dx<0?1:-1);x0=null;});
+})();
+</script>
